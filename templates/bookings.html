@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Event | Divine Events</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fffaf5;
+            padding: 30px 15px;
+        }
+
+        .booking-container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px #0002;
+        }
+
+        h1 {
+            text-align: center;
+            color: #4b1834;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #666;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            color: #4b1834;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        textarea {
+            height: 90px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            background: #4b1834;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #7b294e;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #4b1834;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="booking-container">
+
+    <h1>Book Your Event</h1>
+    <p class="subtitle">Let's make your special day unforgettable!</p>
+
+    <form method="POST" action="{{ url_for('bookings') }}">
+
+        <label>Customer Name</label>
+        <input type="text" name="name" placeholder="Enter your name" required>
+
+        <label>Phone Number</label>
+        <input type="tel" name="phone" placeholder="Enter phone number"
+               pattern="[0-9]{10}" maxlength="10" required>
+
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="Enter your email">
+
+        <label>Event Type</label>
+        <input type="text" name="event_type"
+               placeholder="Enter your event type"
+               required>
+
+        <label>Number of Guests</label>
+        <input type="number" name="guests" min="1"
+               placeholder="Enter number of guests" required>
+
+        <label>Event Date</label>
+        <input type="date" name="event_date" required>
+
+        <label>Event Location</label>
+        <input type="text" name="location"
+               placeholder="Enter event location" required>
+
+        <label>Additional Requirements</label>
+        <textarea name="requirements"
+                  placeholder="Tell us about your requirements..."></textarea>
+
+        <button type="submit">Submit Booking</button>
+
+    </form>
+
+    <a href="/" class="back">← Back to Home</a>
+
+</div>
+
+</body>
+</html>

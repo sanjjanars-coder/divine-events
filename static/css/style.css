@@ -1,0 +1,16 @@
+.logo img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+}
+h1 {
+    font-size: 50px !important;
+}
+
+h2 {
+    font-size: 35px !important;
+}
+
+p {
+    font-size: 22px !important;
+}
