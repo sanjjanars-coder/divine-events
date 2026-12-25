@@ -271,6 +271,14 @@
     font-weight: bold;
 }
 
+.biryani-section {
+    display: none;
+}
+
+.biryani-section.active {
+    display: block;
+}
+
 </style>
 </head>
 
@@ -413,8 +421,7 @@
     </div>
 </section>
 
-<section class="section biryani-section" id="biryani">
-
+<section class="section biryani-section page-section" id="biryani">
     <h2>Our Signature Speciality – The Divine Signature Biryani</h2>
 
     <p>
@@ -470,7 +477,7 @@
 </section>
 
 <footer>
-    <p>© 2026 Divine Events. All Rights Reserved.</p>
+    <p>© 2023 Divine Events. All Rights Reserved.</p>
 </footer>
 
 <script>
@@ -488,6 +495,10 @@
             });
 
             document.getElementById(page).classList.add("active");
+            
+            if (page === "services") {
+            document.getElementById("biryani").classList.add("active");
+    }
         });
     });
 </script>
